@@ -1,0 +1,34 @@
+#include<bits/stdc++.h>
+using namespace std;
+int graph[1001][1001];
+int visit[1001];
+int node,edge;
+void BFS(int start) {
+    visit[start]=1;
+    cout<< start<<" ";
+    queue<int>Q;
+    Q.push(start);
+    while(!Q.empty()){
+        int X=Q.front();
+        Q.pop();
+        for(int j=1;j<=node;j++){
+            if(visit==0 && graph[X][j]!=0){
+                visit[j]=1;
+                cout<< j <<" ";
+                Q.push(j);
+            } 
+        }
+    }
+}
+int main(){
+    cin>>node>>edge;
+    int u,v;
+    for(int i=0;i<edge;i++){
+        cin>>u>>v;
+        graph[u][v]=1;
+        graph[v][u]=1;
+
+    }
+    BFS(1);
+    return 0;
+}
